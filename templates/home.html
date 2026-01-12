@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<header class="text-white text-center d-flex align-items-center justify-content-center" 
+    style="background: linear-gradient(rgba(0,0,30,0.4), rgba(0,0,30,0.4)), url('https://images.pexels.com/photos/11379609/pexels-photo-11379609.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'); height: 90vh; background-size: cover; background-position: center; background-attachment: fixed;">
+    
+    <div class="container">
+        <h1 class="display-2 mb-3" style="font-family: var(--fuente-titulos); text-shadow: 2px 2px 10px rgba(37, 248, 234, 0.7);">
+            Descubre la Magia
+        </h1>
+        
+        <p class="lead fs-4 mb-5 mx-auto text-white" style="max-width: 700px; font-weight: 300;">
+            Cartagena de Indias: Donde la historia se encuentra con el lujo del Caribe.
+        </p>
+        
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="/categoria/gastronomia" class="btn btn-lujo shadow">Gastronomía</a>
+            <a href="/categoria/historia" class="btn btn-lujo shadow">Historia</a>
+            <a href="/categoria/aventura" class="btn btn-lujo shadow">Aventura</a>
+            <a href="/categoria/cultura" class="btn btn-lujo shadow">Cultura</a>
+            
+        </div>
+        
+        <div class="mt-5 animate-bounce">
+            <i class="fas fa-chevron-down text-white fa-2x"></i>
+        </div>
+    </div>
+</header>
+<section class="py-5" style="background-color: #f9fbfd;">
+    <div class="container my-5">
+        <div class="row align-items-center flex-row-reverse flex-md-row"> <div class="col-md-6 mb-5 mb-md-0 position-relative">
+                <img src="https://images.pexels.com/photos/13809255/pexels-photo-13809255.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1?auto=compress&cs=tinysrgb&dpr=1&w=500" 
+                     class="img-fluid rounded shadow-lg" 
+                     alt="Gastronomía Cartagena"
+                     style="border: 10px solid white; transform: rotate(-2deg);">
+            </div>
+
+            <div class="col-md-6 ps-md-5">
+                <h5 class="fw-bold mb-2" style="color: var(--color-secundario);">LEGADO COLONIAL</h5>
+                <h2 class="display-5 mb-4" style="font-family: var(--fuente-titulos);">Una Ciudad de Leyendas</h2>
+                
+                <p class="text-muted lead" style="font-size: 1.1rem;">
+                    Fundada en 1533, Cartagena respira historia en cada esquina. Sus murallas no solo protegieron oro, sino secretos que hoy te invitamos a descubrir..
+                </p>
+                <p style="color: var(--color-texto);">
+                    Caminar por sus calles es viajar en el tiempo. Desde el Palacio de la Inquisición hasta las plazas llenas de vida donde <span class="fw-bold" style="color: var(--color-primario);">Gabriel García Márquez</span> encontró su inspiración para crear mundos mágicos.
+                </p>
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+                    <span class="badge p-3 fs-6 shadow-sm text-white d-flex align-items-center" style="background-color: var(--color-primario); border-radius: 8px;">
+                        <i class="fas fa-landmark me-2"></i> Patrimonio UNESCO
+                    </span>
+                    <span class="badge p-3 fs-6 shadow-sm text-white d-flex align-items-center" style="background-color: var(--color-secundario); border-radius: 8px;">
+                        <i class="fas fa-sun me-2"></i> Joya del Caribe
+                    </span>
+                </div>
+                
+                
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #f9fbfd;">
+    <div class="container my-5">
+        <div class="row align-items-center flex-row-reverse flex-md-row"> <div class="col-md-6 mb-5 mb-md-0 position-relative">
+                <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+                     class="img-fluid rounded shadow-lg" 
+                     alt="Gastronomía Cartagena"
+                     style="border: 10px solid white; transform: rotate(-2deg);">
+            </div>
+
+            <div class="col-md-6 ps-md-5">
+                <h5 class="fw-bold mb-2" style="color: var(--color-secundario);">SABORES DEL CARIBE</h5>
+                <h2 class="display-5 mb-4" style="font-family: var(--fuente-titulos);">Un Festín para tus Sentidos</h2>
+                
+                <p class="text-muted lead" style="font-size: 1.1rem;">
+                    No es solo comida, es una explosión de cultura. Fusión española, africana e indígena en cada plato.
+                </p>
+                <p style="color: var(--color-texto);">
+                    Desde la arepa de huevo en una esquina tradicional hasta cenas de cinco tiempos en los restaurantes más exclusivos de la ciudad amurallada. Preparamos rutas gastronómicas que jamás olvidarás.
+                </p>
+                
+                <a href="/categoria/gastronomia" class="btn btn-outline-dark mt-3 rounded-0 px-4">EXPLORAR RESTAURANTES</a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container text-center mb-5">
+        <h2 class="fw-bold" style="font-family: var(--fuente-titulos);">Vive la Experiencia VIP</h2>
+        <div class="mx-auto mt-3" style="width: 80px; height: 3px; background-color: var(--color-secundario);"></div>
+    </div>
+    
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            <div class="col-md-3 col-6 overflow-hidden position-relative grupo-imagen">
+                <img src="https://images.pexels.com/photos/29284807/pexels-photo-29284807.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-100 h-100 object-fit-cover" style="min-height: 300px;">
+                <div class="overlay-texto d-flex align-items-center justify-content-center">
+                    <h4 class="text-white fw-bold">Noche</h4>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 overflow-hidden position-relative grupo-imagen">
+                <img src="https://images.pexels.com/photos/35211242/pexels-photo-35211242.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-100 h-100 object-fit-cover" style="min-height: 300px;">
+                <div class="overlay-texto d-flex align-items-center justify-content-center">
+                    <h4 class="text-white fw-bold">Islas</h4>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 overflow-hidden position-relative grupo-imagen">
+                <img src="https://images.pexels.com/photos/26728030/pexels-photo-26728030.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-100 h-100 object-fit-cover" style="min-height: 300px;">
+                <div class="overlay-texto d-flex align-items-center justify-content-center">
+                    <h4 class="text-white fw-bold">Relax</h4>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 overflow-hidden position-relative grupo-imagen">
+                <img src="https://images.pexels.com/photos/35173622/pexels-photo-35173622.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-100 h-100 object-fit-cover" style="min-height: 300px;">
+                <div class="overlay-texto d-flex align-items-center justify-content-center">
+                    <h4 class="text-white fw-bold">Arte</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container text-center my-4">
+        <h2 class="fw-bold mb-5" style="font-family: var(--fuente-titulos);">¿Por qué viajar con nosotros?</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center shadow-sm border-0 hover-up">
+                    <div class="mb-3">
+                        <i class="fas fa-certificate fa-3x" style="color: var(--color-secundario);"></i>
+                    </div>
+                    <h4>Calidad Certificada</h4>
+                    <p class="text-muted small">Todos nuestros planes cuentan con sellos de calidad turística.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center shadow-sm border-0 hover-up">
+                    <div class="mb-3">
+                        <i class="fas fa-camera-retro fa-3x" style="color: var(--color-secundario);"></i>
+                    </div>
+                    <h4>Lugares Exclusivos</h4>
+                    <p class="text-muted small">Acceso a sitios privados y reservas preferenciales.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center shadow-sm border-0 hover-up">
+                    <div class="mb-3">
+                        <i class="fas fa-user-shield fa-3x" style="color: var(--color-secundario);"></i>
+                    </div>
+                    <h4>Seguridad Total</h4>
+                    <p class="text-muted small">Acompañamiento constante y seguros incluidos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Animación de la flechita bajando */
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+        40% {transform: translateY(-10px);}
+        60% {transform: translateY(-5px);}
+    }
+    .animate-bounce {
+        animation: bounce 2s infinite;
+    }
+
+    /* Efecto Hover en las tarjetas de ventajas */
+    .hover-up {
+        transition: transform 0.3s ease;
+    }
+    .hover-up:hover {
+        transform: translateY(-10px);
+    }
+
+    /* Efecto en Galería de Fotos */
+    .grupo-imagen img {
+        transition: transform 0.5s ease;
+    }
+    .overlay-texto {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.4);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .grupo-imagen:hover img {
+        transform: scale(1.1); /* Zoom in */
+    }
+    .grupo-imagen:hover .overlay-texto {
+        opacity: 1; /* Aparece el texto */
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,115 @@
+/* --- 1. IMPORTAR FUENTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+/* --- 2. VARIABLES GLOBALES --- */
+:root {
+    --color-primario: #008CBA;    /* Azul Mar Caribe */
+    --color-secundario: #FF8C42;  /* Naranja Atardecer */
+    --color-fondo: #afcad2;       /* Blanco azulado muy sutil */
+    --color-texto: #333333;       /* Gris oscuro */
+    --fuente-titulos: 'Playfair Display', serif;
+    --fuente-cuerpo: 'Poppins', sans-serif;
+}
+
+/* --- CONFIGURACIÓN GLOBAL --- */
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--color-fondo); 
+    color: var(--color-texto);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fuente-titulos);
+    color: #1a1a2e;
+}
+
+/* --- BARRA DE NAVEGACIÓN --- */
+.navbar {
+    transition: all 0.3s ease;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-family: var(--fuente-titulos);
+    letter-spacing: 1px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-primario) !important;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #555 !important;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--color-secundario);
+    transition: width .3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--color-secundario) !important;
+}
+
+/* --- BOTONES DE LUJO --- */
+.btn-lujo {
+    background-color: var(--color-primario);
+    color: white;
+    border-radius: 0px; 
+    letter-spacing: 2px;
+    font-weight: 500;
+    padding: 12px 30px;
+    border: 1px solid var(--color-primario);
+    transition: all 0.3s ease;
+}
+
+.btn-lujo:hover {
+    background-color: transparent;
+    color: var(--color-primario);
+    transform: translateY(-3px);
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #1a1a2e;
+    color: white;
+    padding-top: 40px;
+}
+
+footer h5 {
+    font-family: var(--fuente-titulos);
+    border-bottom: 2px solid var(--color-secundario);
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: #ffffff !important; /* IMPORTANTE: Para que se vea blanco */
+}
+
+footer a {
+    text-decoration: none;
+    color: #bbb;
+    transition: all 0.2s;
+    display: block;
+    margin-bottom: 8px;
+}
+
+footer a:hover {
+    color: var(--color-secundario) !important;
+    padding-left: 8px;
+}

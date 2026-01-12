@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 style="font-family: var(--fuente-titulos);">Gestión de Clientes</h2>
+            <p class="text-muted">Administra los usuarios registrados en la plataforma.</p>
+        </div>
+        <a href="/admin" class="btn btn-outline-dark">
+            <i class="fas fa-arrow-left me-2"></i> Volver al Panel
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Usuario</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario in usuarios %}
+                        <tr>
+                            <td class="ps-4 text-muted">#{{ usuario.id }}</td>
+                            <td>
+                                <div class="fw-bold">{{ usuario.nombre_completo if usuario.nombre_completo else 'Sin Nombre' }}</div>
+                                <div class="small text-muted">CC: {{ usuario.identificacion if usuario.identificacion else '---' }}</div>
+                            </td>
+                            <td>
+                                <div class="small"><i class="fas fa-envelope me-2 text-secondary"></i> {{ usuario.email }}</div>
+                                <div class="small"><i class="fas fa-phone me-2 text-secondary"></i> {{ usuario.telefono if usuario.telefono else '---' }}</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">{{ usuario.username }}</span>
+                                {% if usuario.role == 'admin' %}
+                                    <span class="badge bg-primary ms-1">ADMIN</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if usuario.role != 'admin' %}
+                                    <a href="/admin/users/delete/{{ usuario.id }}" 
+                                       class="btn btn-sm btn-outline-danger" 
+                                       onclick="return confirm('¿Estás seguro de eliminar a este usuario? Esto borrará también sus solicitudes.')">
+                                        <i class="fas fa-trash-alt"></i> Eliminar
+                                    </a>
+                                {% else %}
+                                    <small class="text-muted fst-italic">Protegido</small>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

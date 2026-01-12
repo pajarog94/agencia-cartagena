@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 style="font-family: var(--fuente-titulos);">Panel de Control</h2>
+            <span class="badge bg-dark p-2">Admin: {{ current_user.username }}</span>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0 d-flex gap-2 justify-content-md-end">
+            <a href="/admin/users" class="btn btn-outline-dark shadow-sm fw-bold">
+                <i class="fas fa-users me-2"></i> Clientes
+            </a>
+            <a href="/admin/requests" class="btn btn-warning shadow fw-bold border border-dark position-relative">
+                <i class="fas fa-bell me-2"></i> SOLICITUDES / LEADS
+                {% if pendientes > 0 %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ pendientes }}
+                        <span class="visually-hidden">pendientes</span>
+                    </span>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+
+    <div class="card p-4 shadow-sm mb-5 border-0 bg-white">
+        <h4 class="mb-3" style="color: var(--color-primario);">+ Agregar Nuevo Plan</h4>
+        <form action="/admin/add" method="POST" class="row g-3">
+            <div class="col-md-8"><input type="text" name="nombre" class="form-control" placeholder="Nombre" required style="border-radius: 8px;"></div>
+            <div class="col-md-4"><select name="categoria" class="form-select" required style="border-radius: 8px;"><option value="" disabled selected>Categoría...</option><option value="gastronomia">Gastronomía</option><option value="cultura">Cultura</option><option value="aventura">Aventura</option><option value="historia">Historia</option></select></div>
+            <div class="col-md-6"><input type="text" name="duracion" class="form-control" placeholder="Duración" required style="border-radius: 8px;"></div>
+            <div class="col-md-6"><input type="text" name="imagen_url" class="form-control" placeholder="URL Imagen" required style="border-radius: 8px;"></div>
+            <div class="col-12"><textarea name="descripcion" class="form-control" placeholder="Descripción" rows="2" required style="border-radius: 8px;"></textarea></div>
+            <div class="col-12"><textarea name="itinerario" class="form-control" rows="3" placeholder="Itinerario" style="border-radius: 8px;"></textarea></div>
+            <div class="col-12 text-end"><button type="submit" class="btn btn-lujo w-100 fw-bold shadow-sm">GUARDAR PLAN</button></div>
+        </form>
+    </div>
+
+    <h4 class="mb-3">Planes Activos</h4>
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle bg-white mb-0">
+            <thead class="table-dark"><tr><th>Nombre</th><th>Categoría</th><th>Duración</th><th class="text-center">Acciones</th></tr></thead>
+            <tbody>{% for plan in planes %}<tr><td class="fw-bold">{{ plan.nombre }}</td><td><span class="badge bg-info text-dark">{{ plan.categoria }}</span></td><td>{{ plan.duracion }}</td><td class="text-center"><div class="btn-group"><a href="/admin/edit/{{ plan.id }}" class="btn btn-warning btn-sm shadow-sm me-2"><i class="fas fa-edit"></i></a><a href="/admin/delete/{{ plan.id }}" class="btn btn-danger btn-sm shadow-sm" onclick="return confirm('¿Eliminar?')"><i class="fas fa-trash"></i></a></div></td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

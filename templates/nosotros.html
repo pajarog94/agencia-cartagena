@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<header class="position-relative overflow-hidden py-5 mb-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="position-absolute top-0 end-0 rounded-circle opacity-10" 
+         style="width: 500px; height: 500px; background-color: var(--color-primario); filter: blur(80px); transform: translate(30%, -30%);">
+    </div>
+
+    <div class="container position-relative z-1 py-lg-4">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-6 mb-5 mb-lg-0 text-start">
+                <div class="d-inline-block px-3 py-1 mb-3 rounded-pill bg-white shadow-sm border border-light">
+                    <small class="fw-bold text-uppercase" style="color: var(--color-secundario); letter-spacing: 2px;">
+                        Nuestra Esencia
+                    </small>
+                </div>
+                
+                <h1 class="display-3 fw-bold mb-4" style="font-family: var(--fuente-titulos); color: #1a1a2e; line-height: 1.1;">
+                    Sobre Nosotros
+                </h1>
+                
+                <p class="lead text-muted mb-4" style="max-width: 90%;">
+                    Conoce más sobre nuestra misión, visión y nuestro compromiso inquebrantable con tu privacidad y seguridad.
+                </p>
+
+                <div style="width: 80px; height: 5px; background-color: var(--color-primario);"></div>
+            </div>
+
+            <div class="col-lg-6 text-center text-lg-end">
+                <div class="position-relative d-inline-block">
+                    <div class="position-absolute w-100 h-100 border border-2" 
+                         style="border-color: var(--color-secundario) !important; top: 20px; left: -20px; z-index: 0; border-radius: 0 30px 0 30px;">
+                    </div>
+                    
+                    <img src="{{ imagen if imagen else 'https://images.pexels.com/photos/3771827/pexels-photo-3771827.jpeg' }}" 
+                         alt="Equipo Cartagena VIP" 
+                         class="img-fluid position-relative shadow-lg" 
+                         style="border-radius: 0 30px 0 30px; max-height: 500px; object-fit: cover; z-index: 1; width: 100%; max-width: 550px;">
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</header>
+
+<section class="mb-5">
+    <div class="container"> <div class="row justify-content-center g-4">
+            
+            <div class="col-lg-5 col-md-6"> <div class="card-estilo-mision h-100">
+                    <div class="mb-3">
+                        <i class="fas fa-compass fa-2x" style="color: var(--color-primario); opacity: 0.8;"></i>
+                    </div>
+                    <h3 class="titulo-mision">Misión</h3>
+                    <p class="texto-mision">
+                        Conectar a viajeros exigentes con la magia de Cartagena a través de experiencias de lujo, 
+                        seguras y profundamente culturales, creando recuerdos imborrables.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-5 col-md-6"> <div class="card-estilo-mision h-100">
+                    <div class="mb-3">
+                        <i class="fas fa-eye fa-2x" style="color: var(--color-secundario); opacity: 0.8;"></i>
+                    </div>
+                    <h3 class="titulo-mision">Visión</h3>
+                    <p class="texto-mision">
+                        Ser la agencia referente en turismo premium en el Caribe, reconocida mundialmente por nuestra 
+                        exclusividad y el impacto positivo en nuestra cultura local.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light position-relative">
+    <div class="container py-4">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="font-family: var(--fuente-titulos); color: #1a1a2e;">Marco Legal y Privacidad</h2>
+            <p class="text-muted">Tu seguridad y confianza son nuestra prioridad.</p>
+            <div class="mx-auto mt-3" style="width: 50px; height: 3px; background-color: var(--color-secundario);"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="accordion shadow-lg rounded-3 overflow-hidden" id="legales" style="border-radius: 20px;">
+                    
+                    <div class="accordion-item border-0 border-bottom">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold py-4 px-4 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p1" 
+                                    style="background-color: white; color: #1a1a2e; font-size: 1.1rem;">
+                                <i class="fas fa-user-shield me-3" style="color: var(--color-primario);"></i> Tratamiento de Datos Personales
+                            </button>
+                        </h2>
+                        <div id="p1" class="accordion-collapse collapse" data-bs-parent="#legales">
+                            <div class="accordion-body px-5 pb-4 text-muted" style="line-height: 1.7;">
+                                <p>En cumplimiento de la <strong>Ley 1581 de 2012</strong> y el Decreto 1377 de 2013, Cartagena VIP informa que tus datos serán tratados con estricta confidencialidad.</p>
+                                <p class="mb-0">Solo recolectamos información necesaria para gestionar tus reservas y mejorar tu experiencia. Nunca venderemos tus datos a terceros.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold py-4 px-4 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p2"
+                                    style="background-color: white; color: #1a1a2e; font-size: 1.1rem;">
+                                <i class="fas fa-file-contract me-3" style="color: var(--color-secundario);"></i> Términos del Servicio
+                            </button>
+                        </h2>
+                        <div id="p2" class="accordion-collapse collapse" data-bs-parent="#legales">
+                            <div class="accordion-body px-5 pb-4 text-muted" style="line-height: 1.7;">
+                                <ul class="mb-0 list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Reservas:</strong> Deben confirmarse con 24 horas de antelación.</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Cancelaciones:</strong> Reembolso del 100% si se cancela 48h antes.</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> <strong>Pagos:</strong> Aceptamos tarjetas de crédito y transferencias bancarias seguras.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Estilo Tarjetas Misión/Visión */
+    .card-estilo-mision {
+        background-color: #ffffff;
+        border-radius: 30px;
+        padding: 50px 40px;
+        text-align: center;
+        border: none;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-estilo-mision:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+    .titulo-mision {
+        font-family: var(--fuente-titulos);
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #1a1a2e;
+    }
+
+    /* Ajustes del Acordeón para que se vea VIP */
+    .accordion-button:focus {
+        box-shadow: none; /* Quita el borde azul feo por defecto */
+        background-color: #f8f9fa; /* Color suave al hacer clic */
+    }
+    .accordion-button:not(.collapsed) {
+        color: var(--color-primario) !important;
+        background-color: #f0f7ff !important; /* Azul muy suave cuando está abierto */
+        box-shadow: none;
+    }
+</style>
+
+{% endblock %}

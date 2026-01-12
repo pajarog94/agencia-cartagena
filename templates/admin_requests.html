@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="font-family: var(--fuente-titulos);">Seguimiento de Solicitudes</h2>
+        <a href="/admin" class="btn btn-outline-dark">Volver al Panel</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-3">Fecha</th>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Plan Solicitado</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sol in solicitudes %}
+                        <tr class="{% if sol.estado == 'Pendiente' %}table-warning{% endif %}">
+                            <td class="ps-3 small text-muted">{{ sol.fecha.strftime('%Y-%m-%d') }}</td>
+                            <td class="fw-bold">
+                                <div>{{ sol.usuario.nombre_completo if sol.usuario.nombre_completo else sol.usuario.username }}</div>
+                                <div class="small text-muted">ID: {{ sol.usuario.identificacion if sol.usuario.identificacion else '--' }}</div>
+                            </td>
+                            <td>
+                                <a href="https://wa.me/57{{ sol.usuario.telefono }}" target="_blank" class="btn btn-sm btn-success rounded-pill mb-1">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </a>
+                                <div class="small">{{ sol.usuario.telefono }}</div>
+                                <div class="small text-muted">{{ sol.usuario.email }}</div>
+                            </td>
+                            <td><span class="badge bg-light text-dark border">{{ sol.plan.nombre }}</span></td>
+                            <td>
+                                {% if sol.estado == 'Pendiente' %}
+                                    <span class="badge bg-danger">PENDIENTE</span>
+                                {% elif sol.estado == 'Contactado' %}
+                                    <span class="badge bg-info text-dark">CONTACTADO</span>
+                                {% else %}
+                                    <span class="badge bg-success">CERRADO</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        Cambiar Estado
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="/admin/requests/update/{{ sol.id }}/Pendiente">🔴 Pendiente</a></li>
+                                        <li><a class="dropdown-item" href="/admin/requests/update/{{ sol.id }}/Contactado">🟡 Contactado</a></li>
+                                        <li><a class="dropdown-item" href="/admin/requests/update/{{ sol.id }}/Cerrado">🟢 Venta Cerrada</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

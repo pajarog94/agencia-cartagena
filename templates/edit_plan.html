@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-lg border-0 mx-auto" style="max-width: 700px; border-radius: 15px;">
+        <div class="card-body p-5">
+            <h3 class="fw-bold mb-4" style="font-family: var(--fuente-titulos); color: var(--color-primario);">Editar Experiencia</h3>
+            <form method="POST" class="row g-3">
+                <div class="col-12"><label class="form-label small fw-bold">NOMBRE</label><input type="text" name="nombre" class="form-control" value="{{ plan.nombre }}" required style="border-radius: 0;"></div>
+                <div class="col-md-6"><label class="form-label small fw-bold">CATEGORÍA</label><select name="categoria" class="form-select" style="border-radius: 0;"><option value="gastronomia" {% if plan.categoria == 'gastronomia' %}selected{% endif %}>Gastronomía</option><option value="cultura" {% if plan.categoria == 'cultura' %}selected{% endif %}>Cultura</option><option value="aventura" {% if plan.categoria == 'aventura' %}selected{% endif %}>Aventura</option><option value="historia" {% if plan.categoria == 'historia' %}selected{% endif %}>Historia</option></select></div>
+                <div class="col-md-6"><label class="form-label small fw-bold">DURACIÓN</label><input type="text" name="duracion" class="form-control" value="{{ plan.duracion }}" required style="border-radius: 0;"></div>
+                <div class="col-12"><label class="form-label small fw-bold">URL IMAGEN</label><input type="text" name="imagen_url" class="form-control" value="{{ plan.imagen_url }}" required style="border-radius: 0;"></div>
+                <div class="col-12"><label class="form-label small fw-bold">DESCRIPCIÓN</label><textarea name="descripcion" class="form-control" rows="2" style="border-radius: 0;">{{ plan.descripcion }}</textarea></div>
+                <div class="col-12"><label class="form-label small fw-bold">ITINERARIO</label><textarea name="itinerario" class="form-control" rows="4" style="border-radius: 0;">{{ plan.itinerario }}</textarea></div>
+                <div class="col-6"><a href="/admin" class="btn btn-outline-secondary w-100" style="border-radius: 0;">CANCELAR</a></div>
+                <div class="col-6"><button type="submit" class="btn-lujo w-100 border-0">GUARDAR</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

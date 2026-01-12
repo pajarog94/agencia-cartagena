@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm text-center p-4 h-100" style="border-radius: 15px;">
+                <div class="position-relative d-inline-block mx-auto mb-3">
+                    {% if current_user.foto_perfil == 'default.jpg' or not current_user.foto_perfil %}
+                        <div class="d-flex justify-content-center align-items-center bg-light rounded-circle" style="width: 140px; height: 140px;">
+                            <i class="fas fa-user text-secondary fa-4x"></i>
+                        </div>
+                    {% else %}
+                        <img src="{{ url_for('static', filename='uploads/' + current_user.foto_perfil) }}" 
+                             class="rounded-circle shadow-sm" 
+                             style="width: 140px; height: 140px; object-fit: cover;">
+                    {% endif %}
+                </div>
+                
+                <h4 class="fw-bold mb-1" style="font-family: var(--fuente-titulos);">{{ current_user.nombre_completo or current_user.username }}</h4>
+                <p class="text-muted small mb-3">{{ current_user.email }}</p>
+                
+                <span class="badge bg-success opacity-75 mb-4">Cliente VIP</span>
+                
+                {% if current_user.biografia %}
+                    <div class="bg-light p-3 rounded-3 text-start mb-3">
+                        <i class="fas fa-quote-left text-muted small me-2"></i>
+                        <span class="small fst-italic text-muted">{{ current_user.biografia }}</span>
+                    </div>
+                {% endif %}
+                
+                <div class="d-grid mt-auto">
+                    <button class="btn btn-outline-dark btn-sm" onclick="document.getElementById('pills-config-tab').click()">
+                        <i class="fas fa-pen me-1"></i> Editar Perfil
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm" style="border-radius: 15px; min-height: 500px;">
+                
+                <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                    <ul class="nav nav-pills nav-fill" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button">
+                                <i class="fas fa-id-card me-2"></i> Mi Resumen
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="pills-trips-tab" data-bs-toggle="pill" data-bs-target="#pills-trips" type="button">
+                                <i class="fas fa-plane-departure me-2"></i> Mis Solicitudes
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="pills-config-tab" data-bs-toggle="pill" data-bs-target="#pills-config" type="button">
+                                <i class="fas fa-cog me-2"></i> Ajustes / Editar
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="tab-content" id="pills-tabContent">
+                        
+                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel">
+                            <h5 class="fw-bold mb-4" style="color: var(--color-primario);">Información Personal</h5>
+                            
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3">
+                                        <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Usuario</small>
+                                        <span class="fw-bold">{{ current_user.username }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3">
+                                        <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Teléfono</small>
+                                        <span>{{ current_user.telefono or 'No registrado' }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="p-3 bg-light rounded-3">
+                                        <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Identificación</small>
+                                        <span>{{ current_user.identificacion or 'No registrada' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold mb-3" style="color: var(--color-secundario);">Mis Intereses</h5>
+                            {% if current_user.intereses %}
+                                <div>
+                                    {% for interes in current_user.intereses.split(', ') %}
+                                        <span class="badge rounded-pill bg-warning text-dark me-1 mb-1 px-3 py-2">
+                                            <i class="fas fa-check me-1"></i> {{ interes }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="text-muted small">Aún no has seleccionado tus intereses. Ve a "Ajustes" para configurarlos.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-trips" role="tabpanel">
+                            <h5 class="fw-bold mb-3">Historial de Cotizaciones</h5>
+                            {% if solicitudes|length == 0 %}
+                                <div class="text-center py-5 text-muted">
+                                    <i class="fas fa-suitcase-rolling fa-3x mb-3 opacity-50"></i>
+                                    <p>Aún no has solicitado ningún plan.</p>
+                                    <a href="/categoria/aventura" class="btn btn-sm btn-outline-primary">Explorar Planes</a>
+                                </div>
+                            {% else %}
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Plan</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for sol in solicitudes %}
+                                            <tr>
+                                                <td class="small text-muted">{{ sol.fecha.strftime('%d/%m/%Y') }}</td>
+                                                <td class="fw-bold text-dark">{{ sol.plan.nombre }}</td>
+                                                <td>
+                                                    {% if sol.estado == 'Pendiente' %}
+                                                        <span class="badge bg-warning text-dark">En espera</span>
+                                                    {% elif sol.estado == 'Contactado' %}
+                                                        <span class="badge bg-info text-dark">Asesor asignado</span>
+                                                    {% else %}
+                                                        <span class="badge bg-success">Completado</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-config" role="tabpanel">
+                            <form method="POST" enctype="multipart/form-data">
+                                
+                                <div class="row g-3">
+                                    <div class="col-12 mb-3">
+                                        <label class="form-label small fw-bold">Actualizar Foto</label>
+                                        <input type="file" name="foto" class="form-control form-control-sm">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Nombre Completo</label>
+                                        <input type="text" name="nombre_completo" class="form-control" value="{{ current_user.nombre_completo or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Identificación (C.C.)</label>
+                                        <input type="text" name="identificacion" class="form-control" value="{{ current_user.identificacion or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Teléfono</label>
+                                        <input type="text" name="telefono" class="form-control" value="{{ current_user.telefono or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Correo</label>
+                                        <input type="email" name="email" class="form-control" value="{{ current_user.email or '' }}" required>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold">Sobre mí (Bio corta)</label>
+                                        <textarea name="biografia" class="form-control" rows="2" placeholder="Ej: Amante de la fotografía y el buen café...">{{ current_user.biografia or '' }}</textarea>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold d-block">¿Qué te gusta hacer?</label>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            {% set user_intereses = current_user.intereses or '' %}
+                                            
+                                            <div class="form-check form-check-inline bg-light px-3 py-2 rounded-pill m-0">
+                                                <input class="form-check-input" type="checkbox" name="intereses" value="Playa" id="i1" {% if 'Playa' in user_intereses %}checked{% endif %}>
+                                                <label class="form-check-label small" for="i1">🏖️ Playa</label>
+                                            </div>
+                                            <div class="form-check form-check-inline bg-light px-3 py-2 rounded-pill m-0">
+                                                <input class="form-check-input" type="checkbox" name="intereses" value="Historia" id="i2" {% if 'Historia' in user_intereses %}checked{% endif %}>
+                                                <label class="form-check-label small" for="i2">🏛️ Historia</label>
+                                            </div>
+                                            <div class="form-check form-check-inline bg-light px-3 py-2 rounded-pill m-0">
+                                                <input class="form-check-input" type="checkbox" name="intereses" value="Gastronomia" id="i3" {% if 'Gastronomia' in user_intereses %}checked{% endif %}>
+                                                <label class="form-check-label small" for="i3">🍤 Gastronomía</label>
+                                            </div>
+                                            <div class="form-check form-check-inline bg-light px-3 py-2 rounded-pill m-0">
+                                                <input class="form-check-input" type="checkbox" name="intereses" value="Rumba" id="i4" {% if 'Rumba' in user_intereses %}checked{% endif %}>
+                                                <label class="form-check-label small" for="i4">💃 Rumba</label>
+                                            </div>
+                                            <div class="form-check form-check-inline bg-light px-3 py-2 rounded-pill m-0">
+                                                <input class="form-check-input" type="checkbox" name="intereses" value="Aventura" id="i5" {% if 'Aventura' in user_intereses %}checked{% endif %}>
+                                                <label class="form-check-label small" for="i5">🚤 Aventura</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+                                        <button type="submit" class="btn btn-lujo w-100 shadow-sm">GUARDAR CAMBIOS</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilo para las pestañas activas */
+    .nav-pills .nav-link.active {
+        background-color: var(--color-primario);
+        color: white;
+    }
+    .nav-pills .nav-link {
+        color: #555;
+        border-radius: 10px;
+        margin: 0 5px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid p-0 overflow-hidden">
+    <div class="row g-0" style="min-height: 85vh;">
+        <div class="col-lg-6 d-none d-lg-block position-relative" style="background: url('https://images.pexels.com/photos/15847154/pexels-photo-15847154.jpeg'); background-size: cover; background-position: center;">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,40,0.3);"></div>
+            <div class="d-flex align-items-center justify-content-center h-100 text-white position-relative px-5 text-center"><div><h2 class="display-4 fw-bold" style="font-family: var(--fuente-titulos); text-shadow: 2px 2px 4px rgba(237, 238, 239, 0.5);">Bienvenido a Cartagena VIP</h2><p class="lead mb-0">Gestiona tu experiencia VIP.</p></div></div>
+        </div>
+        <div class="col-lg-6 col-12 d-flex align-items-center justify-content-center py-5" style="background-color: #eff3f8;">
+            
+            <div class="card border-0 shadow-lg p-4 p-md-5" 
+                 style="width: 100%; max-width: 480px; border-radius: 20px; background: white;">
+                
+                <div class="text-center mb-4 position-relative">
+                    <div class="position-absolute top-0 start-50 translate-middle-x" 
+                         style="width: 50px; height: 5px; background: var(--color-primario); border-radius: 0 0 5px 5px; margin-top: -48px;"></div>
+                    
+                    <div class="d-inline-block p-3 rounded-circle mb-3 shadow-sm" style="background-color: rgba(var(--color-primario-rgb), 0.1);">
+                        <i class="fas fa-key fa-2x" style="color: var(--color-primario);"></i>
+                    </div>
+                    <h3 class="fw-bold" style="font-family: var(--fuente-titulos); color: #1a1a2e;">Iniciar Sesión</h3>
+                    <p class="text-muted small">Accede a tu cuenta Cartagena VIP.</p>
+                </div>
+
+                <form method="POST">
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control bg-light border-0" id="lu" placeholder="user" required style="border-radius: 10px;">
+                        <label for="lu" class="text-muted">Usuario</label>
+                    </div>
+                    
+                    <div class="form-floating mb-4">
+                        <input type="password" name="password" class="form-control bg-light border-0" id="lp" placeholder="pass" required style="border-radius: 10px;">
+                        <label for="lp" class="text-muted">Contraseña</label>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-lujo shadow py-3 fw-bold rounded-3" style="letter-spacing: 2px;">
+                            ENTRAR AHORA
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center text-muted small mt-3 pt-3 border-top">
+                    ¿Aún no tienes cuenta? 
+                    <a href="/register" class="fw-bold text-decoration-none" style="color: var(--color-secundario);">Regístrate aquí</a>
+                </div>
+            </div>
+            </div>
+    </div>
+</div>
+{% endblock %}
